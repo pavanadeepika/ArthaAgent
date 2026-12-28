@@ -3,118 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>From Chatbots to Agentic AI</title>
-<meta name="claude:search" content="ArthaAgent is a Review-0 student project proposing an agentic AI agent for FinTech, built as an app-like site with bold colors. Visitors switch between chatbot and agent, try a scripted approval demo, and read the plan and team.">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>ArthaAgent | From Chatbots to Agentic AI</title>
+<meta name="description" content="ArthaAgent is a Review-0 student project proposing an agentic AI agent for FinTech that plans the steps and asks before it acts.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fbf7ef;--card:#fff;--ink:#17131f;--mute:#57516a;--blue:#3a2ee8;--or:#ff7a45;--mint:#8ff0c4;--sun:#ffd84d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#14101f;--card:#221c35;--ink:#f7f3ff;--mute:#bdb5d4}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#14101f;--card:#221c35;--ink:#f7f3ff;--mute:#bdb5d4}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-.msg{align-self:flex-start}
-.msg.me{align-self:flex-end}
-html,body{min-height:100%;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l25 10-11 4-4 11z' fill='%23ff7a45' stroke='%2317131f' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto}
-a,button,.btn,nav a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l25 10-11 4-4 11z' fill='%23ffd84d' stroke='%233a2ee8' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'DM Sans',system-ui,sans-serif}
-h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0 0 14px;text-wrap:balance}
-h1{font-size:clamp(1.9rem,5vw,3.5rem)}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1rem}
-nav{position:fixed;left:12px;right:12px;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:#17131f;border-radius:20px 20px 0 0;display:flex;gap:4px;overflow-x:auto;z-index:5}
-nav a{flex:1 0 auto;text-align:center;color:#fff;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:12px}
-nav a[aria-current]{background:var(--sun);color:#17131f}
-main{padding:24px 18px 110px;max-width:980px;margin:auto}
-@media(min-width:860px){nav{top:calc(16px + env(safe-area-inset-top,0px));bottom:16px;right:auto;width:190px;flex-direction:column;border-radius:22px;padding:14px;left:16px}nav a{flex:0;text-align:left}main{margin-left:max(230px,calc(50% - 380px));margin-right:24px;padding-top:40px;max-width:900px}}
-.box{background:var(--card);border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:22px}
-.hue{color:#17131f;border-color:#17131f}
-.blue{background:var(--blue);color:#fff}.or{background:var(--or)}.mint{background:var(--mint)}.sun{background:var(--sun)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin:22px 0}
-.btn{display:inline-block;font:700 1rem 'DM Sans',system-ui,sans-serif;background:var(--card);color:var(--ink);border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:11px 18px;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translate(4px,4px);box-shadow:none}
-.btn.go,.btn[aria-pressed=true]{background:var(--sun);color:#17131f}
-:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+:root{color-scheme:light;--bg:#f1f2fb;--card:#fff;--ink:#14123d;--mute:#575684;--line:#dcdcf0;--blue:#3023d6;--blue-t:#3023d6;--soft:#e8e6ff;--gold:#ffb81f;--gold-ink:#2b1c00;--ok:#047461;--stage:#2a1fc4;
+--d:'Bricolage Grotesque',system-ui,sans-serif;--b:'Instrument Sans',system-ui,sans-serif}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c0b24;--card:#17153a;--ink:#f0efff;--mute:#aaa8d6;--line:#2e2b62;--blue-t:#a9a2ff;--soft:#25215a;--ok:#4fd8bd;--stage:#211996}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l25 10-11 4-4 11z' fill='%23ffb81f' stroke='%2314123d' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,auto}
+a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M3 3l25 10-11 4-4 11z' fill='%23fff' stroke='%233023d6' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3,pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(16px,1.05vw,18px)/1.6 var(--b);min-height:100vh}
+h1,h2,h3{font-family:var(--d);line-height:1.04;letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.4vw,5rem);font-weight:800}
+h2{font-size:clamp(2.1rem,4vw,3.4rem);font-weight:800}
+h3{font-size:1.25rem}
+p{margin:0 0 16px;max-width:62ch;text-wrap:pretty}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.top{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px)}
+.bar{display:flex;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font:800 1.35rem var(--d);color:var(--ink);text-decoration:none;margin-right:auto}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:1.25rem}
+nav{display:flex;position:relative;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
+nav a{position:relative;z-index:1;color:var(--mute);text-decoration:none;font-weight:600;padding:7px 18px;border-radius:99px;text-align:center}
+nav a[aria-current]{color:#fff}
+#pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--blue);transition:transform .35s cubic-bezier(.3,1.2,.5,1),width .35s}
+.icon{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;height:42px;padding:0 16px;font:600 .9rem var(--b)}
+main{padding-block:20px 72px}
+.view{display:none}.view.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--b);border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 22px;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue-t)}
+.btn:active{transform:none}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.hero{padding:clamp(24px,5vw,48px)}
-.view{display:none}.view.on{display:block;animation:in .35s}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-#log{min-height:270px;display:flex;flex-direction:column;gap:10px;margin:18px 0}
-.msg{padding:10px 14px;border-radius:16px 16px 16px 4px;border:2px solid var(--ink);max-width:85%;animation:in .3s}
-.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:16px 16px 4px 16px}
-.ask{background:var(--or);color:#17131f;font-weight:700}
-ul{padding-left:20px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}dt{font-weight:700}dd{margin:0}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px)}
+
+/* hero */
+.stage{background:radial-gradient(700px 420px at 100% 0,#7446f5,transparent 70%),var(--stage);color:#fff;border-radius:32px;padding:clamp(24px,5vw,68px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;min-height:min(660px,calc(100vh - 110px))}
+.stage h1{margin-bottom:22px}
+.stage .lead{font-size:1.2em;color:#dcd9ff;max-width:28em;margin-bottom:28px}
+.stage .btn{background:transparent;color:#fff;border-color:#ffffff66}
+.stage .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.note{font-size:.88rem;color:#c9c5ff;margin:24px 0 0}
+.run{background:var(--card);color:var(--ink);border-radius:24px;padding:26px;box-shadow:0 40px 70px -30px #07042fcc}
+.goal{font:600 1.35rem/1.25 var(--d);margin:0 0 20px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 18px 38px;min-height:44px;opacity:.35;transition:opacity .3s}
+.steps li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.steps li::after{content:"";position:absolute;left:10px;top:27px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.done,.steps li.now{opacity:1}
+.steps li.done::before{content:"✓";background:var(--ok);border-color:var(--ok);color:var(--card);font:700 13px/19px var(--b);text-align:center}
+.steps li.done::after{background:var(--ok)}
+.steps li.now::before{border-color:var(--gold);background:var(--gold);animation:pulse 1.6s infinite}
+.steps li.stop::before{content:"✕";background:var(--mute);border-color:var(--mute);color:var(--card);font:700 12px/19px var(--b);text-align:center;animation:none}
+.steps b{display:block;line-height:1.4}.steps span{color:var(--mute);font-size:.93rem}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #ffb81f33}}
+.gate{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));border-radius:16px;padding:16px;margin-top:4px}
+.gate p{font-weight:700;margin-bottom:12px}
+.gate .btn{padding:9px 20px;color:var(--ink);background:var(--card);border-color:var(--line)}
+.gate .btn.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:56px 8px 0}
+.trio div{border-top:3px solid var(--ink);padding-top:18px}
+.trio div:last-child{border-color:var(--gold)}
+
+.head{margin:28px 0 28px}
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:start;margin-top:20px}
+#log{height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:4px}
+.msg{align-self:flex-start;max-width:85%;background:var(--soft);padding:11px 16px;border-radius:18px 18px 18px 4px;animation:pop .25s}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px}
+.msg.ask{background:var(--gold);color:var(--gold-ink);font-weight:700}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+#act{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.side{display:grid;gap:20px}
+.money{background:var(--stage);color:#fff;border:0}
+.money .big{font:800 2.8rem/1.1 var(--d);font-variant-numeric:tabular-nums}
+.money small{color:#c9c5ff}
+.spend{margin-top:16px}
+.spend div{display:grid;grid-template-columns:80px 1fr 62px;gap:10px;align-items:center;font-size:.9rem;margin-top:8px}
+.spend i{height:8px;border-radius:9px;background:var(--gold);display:block}
+.spend em{font-style:normal;text-align:right}
+.tag{display:inline-block;margin-top:14px;background:var(--gold);color:var(--gold-ink);font-weight:700;border-radius:99px;padding:5px 14px}
+
+/* compare */
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.versus .panel:last-child{border:3px solid var(--blue)}
+.versus .chat{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:28px;background:var(--card);border-radius:24px;overflow:hidden}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--d);font-size:1.05rem}
+td:last-child{font-weight:600;color:var(--blue-t)}
+tr:last-child td{border:0}
+
+/* plan */
+.flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:16px}
+.node{position:relative;font:600 .92rem/1.3 var(--b);color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 8px;min-height:84px}
+.node b{display:block;font:800 1.2rem var(--d);color:var(--blue-t)}
+.node[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.node[aria-selected=true] b{color:var(--gold)}
+#info{min-height:118px}
+.guards{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 48px;align-items:center}
+.guards span{border:1.5px solid var(--gold);border-radius:99px;padding:5px 14px;font-weight:600;font-size:.92rem}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+dl{display:grid;grid-template-columns:110px 1fr;margin:0}
+dt,dd{margin:0;padding:11px 0;border-top:1px solid var(--line)}dt{color:var(--mute)}dd{font-weight:600}
+.expect{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}
+.expect li{break-inside:avoid;padding:14px 0 14px 30px;border-top:1px solid var(--line);position:relative}
+.expect li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:700}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.person{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.person h3{overflow-wrap:anywhere}
+.person p{margin:0;color:var(--mute)}
+.av{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:800 1.3rem var(--d);background:var(--soft);color:var(--blue-t);margin-bottom:40px}
+.person.lead-p{grid-column:span 4;background:var(--stage);color:#fff;border:0}
+.lead-p p{color:#dcd9ff}.lead-p .av{background:var(--gold);color:var(--gold-ink)}
+.guide{grid-column:1/-1;display:flex;gap:20px;align-items:center;border:2px solid var(--gold)}
+.guide .av{margin:0;flex:none}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.pager .next{margin-left:auto}
+footer{color:var(--mute);font-size:.9rem;padding-bottom:32px}
+
+@media (max-width:920px){
+.stage,.demo{grid-template-columns:minmax(0,1fr)}
+.flow{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:760px){
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:30;justify-content:space-between;box-shadow:0 12px 30px -8px #0006}
+nav a{flex:1;padding:9px 2px;font-size:.86rem}
+.top{backdrop-filter:none;background:var(--bg)}
+#present{display:none}
+.stage{border-radius:24px}
+.trio,.versus,.spec{grid-template-columns:minmax(0,1fr)}
+.expect{columns:1}
+.team{grid-template-columns:minmax(0,1fr)}
+.person,.person.lead-p,.guide{grid-column:auto}
+.av{margin-bottom:20px}
+th,td{padding:12px 10px;font-size:.9rem}
+footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* creative layer */
+:root,:root[data-theme=dark]{--pop:#ffd23f}
+body{--acc:#5b21e6;--page:#d5c6ff}
+body[data-page=demo]{--acc:#c73a06;--page:#ffc9a8}
+body[data-page=compare]{--acc:#c01268;--page:#ffc0e0}
+body[data-page=plan]{--acc:#06705f;--page:#b4f0e0}
+body[data-page=team]{--acc:#3b35d9;--page:#ffe375}
+:root[data-theme=dark] body{--page:#1a0d3f}
+:root[data-theme=dark] body[data-page=demo]{--page:#351307}
+:root[data-theme=dark] body[data-page=compare]{--page:#360a24}
+:root[data-theme=dark] body[data-page=plan]{--page:#042b25}
+:root[data-theme=dark] body[data-page=team]{--page:#121046}
+body{--bg:var(--page);--ink:#1b0b3b;--mute:#4a3c66;--card:#fffdf8;--line:#1b0b3b33;--edge:#1b0b3b;--blue:var(--acc);--blue-t:var(--acc);--stage:var(--acc);--soft:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--ink);
+background:radial-gradient(#1b0b3b1f 1.5px,transparent 1.6px) 0 0/22px 22px,var(--page)}
+:root[data-theme=dark] body{--ink:#fff6ff;--mute:#cabfe0;--card:#1d1530;--line:#ffffff26;--edge:#f4eaff;--blue-t:color-mix(in srgb,var(--acc) 40%,#fff);background:radial-gradient(#ffffff14 1.5px,transparent 1.6px) 0 0/22px 22px,var(--page)}
+.top{background:transparent;backdrop-filter:none;position:static}
+.brand i{border:2.5px solid var(--edge);transform:rotate(-8deg);box-shadow:3px 3px 0 var(--edge)}
+.panel,.person,.node,table{border:2.5px solid var(--edge);box-shadow:6px 6px 0 var(--edge)}
+.btn,.icon{border:2.5px solid var(--edge);border-radius:99px;box-shadow:3px 3px 0 var(--edge)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--edge);border-color:var(--edge)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.money{border:2.5px solid var(--edge)}
+.versus .panel:last-child{border:2.5px solid var(--edge);background:var(--soft);transform:rotate(.8deg)}
+.versus .panel:first-child{transform:rotate(-.8deg);filter:saturate(.2)}
+.versus .panel:last-child .msg:not(.me):not(.ask){background:var(--card)}
+.trio{gap:24px;padding-top:44px}
+.trio div,.trio div:last-child{border:2.5px solid var(--edge);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--edge);background:var(--card);transform:rotate(-1.2deg)}
+.trio div:nth-child(2){background:var(--pop);color:#2b1c00;transform:rotate(1.2deg)}
+.trio div:nth-child(2) p{color:#2b1c00}
+.person:nth-child(even){transform:rotate(1deg)}.person:nth-child(odd){transform:rotate(-1deg)}
+.person.lead-p{background:var(--acc)}.guide{background:var(--pop);color:#2b1c00}.guide p{color:#2b1c00}
+h2{display:inline-block;background:var(--card);border:2.5px solid var(--edge);box-shadow:6px 6px 0 var(--edge);padding:12px 22px 16px;border-radius:22px;transform:rotate(-1deg);margin-bottom:22px}
+
+.stage{background:var(--acc);border:3px solid var(--edge);box-shadow:10px 10px 0 var(--edge);position:relative;overflow:hidden;isolation:isolate}
+.stage::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;right:-270px;top:50%;margin-top:-450px;border-radius:50%;background:repeating-radial-gradient(circle,#ffffff24 0 2px,transparent 2px 62px)}
+.stage h1{font-size:clamp(2.9rem,6vw,5.6rem);text-shadow:4px 4px 0 #1b0b3b}
+.run{border:3px solid #1b0b3b;box-shadow:10px 10px 0 #1b0b3b;transform:rotate(1.5deg)}
+.orbit{position:relative;padding-block:30px}
+.sticker{position:absolute;z-index:2;font:800 .95rem var(--d);color:#1b0b3b;background:var(--pop);border:2.5px solid #1b0b3b;box-shadow:4px 4px 0 #1b0b3b;border-radius:99px;padding:9px 16px;animation:bob 4s ease-in-out infinite}
+.s1{top:0;left:-18px;rotate:-8deg}.s2{top:2px;right:-6px;rotate:7deg;background:#ff8fc7;animation-delay:-1.3s}.s3{bottom:2px;right:16px;rotate:-4deg;background:#7ff0d2;animation-delay:-2.6s}
+@keyframes bob{50%{translate:0 -8px}}
+
+.ticker{margin:44px -20px 0;background:#1b0b3b;color:#fff;transform:rotate(-1.5deg);overflow:hidden;border-block:3px solid var(--pop);padding:14px 0;font:800 1.5rem var(--d);white-space:nowrap}
+.ticker div{display:inline-flex;animation:slide 24s linear infinite}
+.ticker:hover div{animation-play-state:paused}
+.ticker span{padding:0 22px}.ticker span::after{content:"✦";color:var(--pop);margin-left:44px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* dock */
+nav,.dock{position:fixed;left:50%;right:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:30;display:flex;gap:6px;padding:8px;background:#1b0b3b;border:2.5px solid #fff;border-radius:99px;box-shadow:0 14px 34px -10px #000a}
+nav a{--c:#b79bff;display:flex;align-items:center;justify-content:center;gap:0;height:50px;min-width:50px;padding:0 13px;color:var(--c);border-radius:99px;transition:background .25s,transform .2s,color .2s}
+nav a:nth-of-type(2){--c:#ff9a62}nav a:nth-of-type(3){--c:#ff7fbe}nav a:nth-of-type(4){--c:#5ee6c4}nav a:nth-of-type(5){--c:#ffd23f}
+nav a svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+nav a span{max-width:0;overflow:hidden;white-space:nowrap;font-weight:700;transition:max-width .3s,margin .3s}
+nav a:hover{color:var(--c);transform:translateY(-6px)}
+nav a[aria-current]{background:var(--c);color:#1b0b3b}
+nav a[aria-current] span,nav a:hover span,nav a:focus-visible span{max-width:90px;margin-left:8px}
+main{padding-bottom:40px}footer{padding-bottom:120px}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:wipe .55s ease-in-out}
+@keyframes wipe{from{clip-path:circle(0 at var(--x,50%) var(--y,100%))}to{clip-path:circle(150% at var(--x,50%) var(--y,100%))}}
+
+@media (max-width:760px){
+nav{left:50%;right:auto;width:max-content;gap:2px;padding:6px}
+nav a{flex:none;height:46px;min-width:46px;padding:0 11px;font-size:.9rem}
+nav a:hover{transform:none}
+nav a:hover:not([aria-current]) span{max-width:0;margin:0}
+.s1{left:-6px}.ticker{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}.ticker{white-space:normal}.ticker div{flex-wrap:wrap}}
+@media (min-width:921px){.stage h1{font-size:clamp(2.9rem,min(5.2vw,8.5vh),5.2rem)}.stage{padding-block:36px;min-height:0}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#home">Home</a><a href="#demo">Demo</a><a href="#compare">Compare</a><a href="#plan">Plan</a><a href="#team">Team</a></nav>
-<main>
-<section class="view on" data-v="home">
-<div class="box blue hero"><h1>ArthaAgent</h1><h3>From chatbots to agentic AI: digital agents transforming FinTech</h3><p>State your goal, let the agent plan the steps, and stay in charge of every important action.</p><div class="row"><a class="btn go" href="#demo">Try the demo</a><a class="btn" href="#compare">See the difference</a></div></div>
-<p><strong>Review-0 proposal: the real system is not yet built or tested.</strong></p>
-<div class="grid">
-<div class="box hue mint"><h3>Understands</h3><p>Works from your goal, not a fixed chat path.</p></div>
-<div class="box hue sun"><h3>Acts</h3><p>Plans many steps and uses tools and APIs.</p></div>
-<div class="box hue or"><h3>Asks first</h3><p>Waits for your approval on important actions.</p></div>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="#home"><i aria-hidden="true">₹</i>ArthaAgent</a>
+<button class="icon" id="present" title="Full screen. Use the arrow keys to move between pages.">Present</button>
+<button class="icon" id="theme">Dark</button>
+</div></header>
+<nav aria-label="Sections"><a href="#home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#demo" aria-label="Demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4zM10 8l5 2.500-5 2.500z"/></svg><span>Demo</span></a><a href="#compare" aria-label="Compare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Compare</span></a><a href="#plan" aria-label="Plan"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="6" r="2.500"/><path d="M8.500 18H15a3 3 0 000-6H9a3 3 0 010-6h6.500"/></svg><span>Plan</span></a><a href="#team" aria-label="Team"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-8 12-8 12 0M16 5a3.500 3.500 0 010 6.500M18 15c2 .800 3 2.500 3 5"/></svg><span>Team</span></a></nav>
+
+<main class="wrap">
+<section class="view" data-v="home" aria-label="Home">
+<div class="stage">
+<div>
+<h1>The agent does the work. You make the call.</h1>
+<p class="lead">ArthaAgent takes your money goal, plans the steps, and stops to ask before every important action.</p>
+<div class="row"><a class="btn gold" href="#demo">Try the demo</a><a class="btn" href="#compare">See the difference</a></div>
+<p class="note">From chatbots to agentic AI: digital agents transforming FinTech. This is a Review-0 proposal, and the real system is not yet built or tested.</p>
+</div>
+<div class="orbit"><button class="sticker s1" data-task="Pay a bill">Pay a bill</button><button class="sticker s2" data-task="Block my card">Block my card</button><button class="sticker s3" data-task="Review expenses">Review expenses</button>
+<div class="run">
+<p class="goal">“Pay my electricity bill”</p>
+<ol class="steps" id="hsteps">
+<li><b>Understands the goal</b><span>Pay the current electricity bill</span></li>
+<li><b>Finds the bill</b><span>₹1,240 due (sample)</span></li>
+<li><b>Checks the balance</b><span>₹8,500 available (sample)</span></li>
+<li><b>Waits for you</b><span id="hres">Nothing is paid without approval</span></li>
+</ol>
+<div class="gate" id="hgate" hidden><p>Shall I pay ₹1,240?</p><div class="row"><button class="btn gold" id="hyes">Approve</button><button class="btn" id="hno">Decline</button></div></div>
+<button class="btn" id="hagain" hidden>Run it again</button>
+</div></div>
+</div>
+<div class="ticker" aria-hidden="true"><div><span>Pay my electricity bill</span><span>Review my expenses</span><span>Block my card</span><span>Pay my electricity bill</span><span>Review my expenses</span><span>Block my card</span><span>Pay my electricity bill</span><span>Review my expenses</span><span>Block my card</span><span>Pay my electricity bill</span><span>Review my expenses</span><span>Block my card</span></div></div>
+<div class="trio">
+<div><h3>Understands</h3><p class="mute">Works from your goal, not a fixed chat path.</p></div>
+<div><h3>Acts</h3><p class="mute">Plans many steps and uses tools and APIs.</p></div>
+<div><h3>Asks first</h3><p class="mute">Waits for your approval on important actions.</p></div>
 </div>
 </section>
 
-<section class="view" data-v="demo">
-<h2>Give the agent a goal</h2>
-<p>A scripted demo with sample data. No AI or bank is connected.</p>
+<section class="view" data-v="demo" aria-label="Demo">
+<div class="head"><h2>Give the agent a goal</h2><p class="mute">This is a scripted demo with sample data. No AI or bank is connected.</p></div>
 <div class="row" id="goals"></div>
-<div id="log" aria-live="polite"><div class="msg">Hi! Pick a goal above.</div></div>
-<div class="row" id="act" hidden><button class="btn go" id="yes">Approve</button><button class="btn" id="no">Decline</button></div>
-</section>
-
-<section class="view" data-v="compare">
-<h2>Same user, two systems</h2>
-<div class="row"><button class="btn" id="old" aria-pressed="false">Rule-based chatbot</button><button class="btn" id="ai" aria-pressed="true">Agentic AI</button></div>
-<div class="box hue mint" id="cmp" style="margin-top:24px" aria-live="polite"></div>
-</section>
-
-<section class="view" data-v="plan">
-<h2>How we plan to build it</h2>
-<p>User → chat screen → agent plans → tools and APIs → finance services → result check → reply. Login, permissions, privacy, safety checks and human approval guard the flow.</p>
-<div class="grid">
-<div class="box"><h3>Software</h3><dl><dt>Language</dt><dd>Python</dd><dt>AI</dt><dd>LLM API or open-source model</dd><dt>Backend</dt><dd>Flask or FastAPI</dd><dt>Frontend</dt><dd>HTML, CSS, JavaScript</dd><dt>Database</dt><dd>MySQL, PostgreSQL or SQLite</dd><dt>Tools</dt><dd>VS Code, Git</dd></dl></div>
-<div class="box"><h3>Hardware</h3><dl><dt>Computer</dt><dd>Laptop or desktop</dd><dt>Processor</dt><dd>Modern Intel or AMD</dd><dt>Memory</dt><dd>8 GB RAM minimum</dd><dt>Storage</dt><dd>About 256 GB, SSD preferred</dd><dt>Network</dt><dd>Internet</dd><dt>GPU</dt><dd>Optional, for local models</dd></dl></div>
+<div class="demo">
+<div class="panel"><div id="log" aria-live="polite"></div><div class="row" id="act" hidden><button class="btn gold" id="yes">Approve</button><button class="btn" id="no">Decline</button></div></div>
+<div class="side">
+<div class="panel money"><small>Sample balance</small><div class="big" id="bal">₹8,500</div><div id="extra"></div></div>
+<div class="panel"><h3>Agent’s progress</h3><ol class="steps" id="dsteps"></ol></div>
 </div>
-<div class="box hue sun"><h3>What we expect</h3><ul><li>One request can finish a task</li><li>Better understanding of what we mean</li><li>Fewer repeated steps</li><li>Connected tools and services</li><li>Answers that fit our need</li><li>Room to add more tasks</li><li>Time saved, which we will test later</li></ul></div>
+</div>
 </section>
 
-<section class="view" data-v="team">
-<h2>Project Batch VII</h2>
-<div class="grid">
-<div class="box hue sun"><h3>Gajjala Pavana Deepika</h3>Team lead</div>
-<div class="box"><h3>Machupalli Deepika</h3></div>
-<div class="box"><h3>Kalluri Swetha</h3></div>
-<div class="box"><h3>Guggulla Poojitha</h3></div>
-<div class="box"><h3>Kummarapalli Heena Siddiqua</h3></div>
-<div class="box hue mint"><h3>Mr. B. Vinod Kumar, M.Tech</h3>Project guide, Assistant Professor, CSE</div>
+<section class="view" data-v="compare" aria-label="Compare">
+<div class="head"><h2>Same request, two systems</h2><p class="mute">Both receive “Pay my electricity bill”.</p></div>
+<div class="versus">
+<div class="panel"><h3>Rule-based chatbot</h3><div class="chat"><div class="msg me">Pay my electricity bill</div><div class="msg">Choose an option: 1. Balance 2. Bills 3. Help</div><div class="msg me">2</div><div class="msg">To pay a bill, open the payments page and enter your details.</div></div></div>
+<div class="panel"><h3>Agentic AI</h3><div class="chat"><div class="msg me">Pay my electricity bill</div><div class="msg">I found a bill of ₹1,240.</div><div class="msg">Your sample balance covers it.</div><div class="msg ask">Shall I pay ₹1,240? I’ll wait for your approval.</div></div></div>
 </div>
-<p>Department of Computer Science and Engineering, K.L.M. College of Engineering for Women, Kadapa. Academic year 2026–2027.</p>
+<table><thead><tr><th scope="col">Rule-based chatbot</th><th scope="col">Agentic AI</th></tr></thead><tbody>
+<tr><td>Follows fixed rules and a fixed path</td><td>Understands the goal</td></tr>
+<tr><td>May forget what we said</td><td>Remembers useful details</td></tr>
+<tr><td>Cannot plan its own steps</td><td>Plans and does many steps</td></tr>
+<tr><td>We do the tasks ourselves</td><td>Uses tools and APIs</td></tr>
+<tr><td>Gives the same predefined answers</td><td>Checks its work</td></tr>
+<tr><td>Staff solve hard problems</td><td>Asks before important actions</td></tr>
+</tbody></table>
 </section>
+
+<section class="view" data-v="plan" aria-label="Plan">
+<div class="head"><h2>How we plan to build it</h2><p class="mute">Select a stage to see what happens there.</p></div>
+<div class="flow" id="flow" role="tablist" aria-label="System flow"></div>
+<div class="panel" id="info" role="tabpanel" aria-live="polite"></div>
+<div class="guards"><b>Guarding the whole flow:</b><span>Login</span><span>Permissions</span><span>Privacy</span><span>Safety checks</span><span>Human approval</span></div>
+<div class="spec">
+<div class="panel"><h3>Software</h3><dl><dt>Language</dt><dd>Python</dd><dt>AI</dt><dd>LLM API or open-source model</dd><dt>Backend</dt><dd>Flask or FastAPI</dd><dt>Frontend</dt><dd>HTML, CSS, JavaScript</dd><dt>Database</dt><dd>MySQL, PostgreSQL or SQLite</dd><dt>Tools</dt><dd>VS Code, Git</dd></dl></div>
+<div class="panel"><h3>Hardware</h3><dl><dt>Computer</dt><dd>Laptop or desktop</dd><dt>Processor</dt><dd>Modern Intel or AMD</dd><dt>Memory</dt><dd>8 GB RAM minimum</dd><dt>Storage</dt><dd>About 256 GB, SSD preferred</dd><dt>Network</dt><dd>Internet</dd><dt>GPU</dt><dd>Optional, for local models</dd></dl></div>
+</div>
+<h3 style="margin-top:48px;font-size:1.8rem">What we expect</h3>
+<ul class="expect"><li>One request can finish a task</li><li>Better understanding of what we mean</li><li>Fewer repeated steps</li><li>Connected tools and services</li><li>Answers that fit our need</li><li>Room to add more tasks</li><li>Time saved, which we will test later</li></ul>
+</section>
+
+<section class="view" data-v="team" aria-label="Team">
+<div class="head"><h2>Project Batch VII</h2><p class="mute">Department of Computer Science and Engineering, K.L.M. College of Engineering for Women, Kadapa. Academic year 2026–2027.</p></div>
+<div class="team">
+<div class="person lead-p"><div class="av" aria-hidden="true">GD</div><h3>Gajjala Pavana Deepika</h3><p>Team lead</p></div>
+<div class="person"><div class="av" aria-hidden="true">MD</div><h3>Machupalli Deepika</h3><p>Team member</p></div>
+<div class="person"><div class="av" aria-hidden="true">KS</div><h3>Kalluri Swetha</h3><p>Team member</p></div>
+<div class="person"><div class="av" aria-hidden="true">GP</div><h3>Guggulla Poojitha</h3><p>Team member</p></div>
+<div class="person"><div class="av" aria-hidden="true">KH</div><h3>Kummarapalli Heena Siddiqua</h3><p>Team member</p></div>
+<div class="person guide"><div class="av" aria-hidden="true">VK</div><div><h3>Mr. B. Vinod Kumar, M.Tech</h3><p>Project guide, Assistant Professor, CSE</p></div></div>
+</div>
+</section>
+<div class="pager" id="pager"></div>
 </main>
+<footer class="wrap">ArthaAgent, a Review-0 project proposal. All amounts and accounts shown are sample data.</footer>
+
 <script>
-const $=id=>document.getElementById(id);
-function route(){const h=location.hash.slice(1),v=document.querySelector('[data-v="'+h+'"]')?h:'home';
-document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
-addEventListener('hashchange',route);route();
-const tasks={"Pay a bill":["I found an electricity bill of ₹1,240.","Your sample balance is ₹8,500.","Shall I pay ₹1,240?","Done (simulated). New sample balance: ₹7,260."],
-"Review expenses":["I collected this month’s sample spending.","I grouped it by category.","Shall I set a ₹3,000 food budget?","Budget saved in this demo."],
-"Block my card":["I found your sample card.","I drafted a support request.","Shall I block the card and send it?","Card blocked and request sent (simulated)."]};
-let steps,timers=[];
-function say(t,c){const d=document.createElement('div');d.className='msg '+(c||'');d.textContent=t;$('log').append(d)}
-for(const n in tasks){const b=document.createElement('button');b.className='btn';b.textContent=n;b.onclick=()=>{timers.forEach(clearTimeout);steps=tasks[n];$('log').innerHTML='';$('act').hidden=true;say(n,'me');
-timers=steps.slice(0,3).map((s,i)=>setTimeout(()=>{say(s,i===2?'ask':'');if(i===2)$('act').hidden=false},700*(i+1)))};$('goals').append(b)}
-$('yes').onclick=()=>{$('act').hidden=true;say('Approve','me');say(steps[3])};
-$('no').onclick=()=>{$('act').hidden=true;say('Decline','me');say('Okay. Nothing was changed.')};
-const sides={old:['Fixed rules, fixed path',['Gives predefined, repeated answers','May forget what we said','Cannot plan its own steps','We do the tasks ourselves','Same answer for everyone','Staff solve hard problems']],
-ai:['Goal in, task done',['Understands the goal','Remembers useful details','Plans and does many steps','Uses tools and APIs','Checks its work','Asks before important actions']]};
-function show(k){const[t,l]=sides[k];$('cmp').className='box hue '+(k==='ai'?'mint':'or');$('cmp').innerHTML='<h3>'+t+'</h3><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-for(const i of['old','ai'])$(i).setAttribute('aria-pressed',i===k);}
-$('old').onclick=()=>show('old');$('ai').onclick=()=>show('ai');show('ai');
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)];
+const views=['home','demo','compare','plan','team'],names=['Home','Demo','Compare','Plan','Team'];
+const rupees=n=>'₹'+n.toLocaleString('en-IN');
+
+/* navigation */
+let current='home';
+function route(){const h=location.hash.slice(1);current=views.includes(h)?h:'home';document.body.dataset.page=current;
+$$('.view').forEach(s=>s.classList.toggle('on',s.dataset.v===current));
+$$('nav a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const i=views.indexOf(current);
+$('pager').innerHTML=(i?`<a class="btn" href="#${views[i-1]}">Back: ${names[i-1]}</a>`:'')+(i<4?`<a class="btn go next" href="#${views[i+1]}">Next: ${names[i+1]}</a>`:'');
+scrollTo({top:0,behavior:'instant'})}
+addEventListener('pointerdown',e=>{const r=document.documentElement.style;r.setProperty('--x',e.clientX+'px');r.setProperty('--y',e.clientY+'px')});
+addEventListener('hashchange',()=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(route):route());
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('[role=tab]'))return;
+const i=views.indexOf(current),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+if(d&&views[i+d])location.hash=views[i+d]});
+$('present').onclick=()=>{const r=document.documentElement;document.fullscreenElement?document.exitFullscreen():r.requestFullscreen&&r.requestFullscreen().catch(()=>{})};
+
+/* theme */
+function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='dark'?'Light':'Dark';$('theme').setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme')}
+let saved;try{saved=localStorage.getItem('artha-theme')}catch(e){}
+theme(saved||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('artha-theme',t)}catch(e){}};
+
+/* home run */
+let ht=[];
+const hs=$$('#hsteps li');
+function heroRun(){ht.forEach(clearTimeout);hs.forEach(l=>l.className='');$('hgate').hidden=$('hagain').hidden=true;$('hres').textContent='Nothing is paid without approval';
+ht=[0,1,2,3].map(i=>setTimeout(()=>{if(i)hs[i-1].className='done';hs[i].className='now';if(i===3)$('hgate').hidden=false},500+i*800))}
+function heroEnd(ok){$('hgate').hidden=true;$('hagain').hidden=false;hs[3].className=ok?'done':'stop';$('hres').textContent=ok?'Paid (simulated). New balance ₹7,260':'Declined. Nothing was changed'}
+$('hyes').onclick=()=>heroEnd(true);$('hno').onclick=()=>heroEnd(false);$('hagain').onclick=heroRun;
+
+/* demo */
+const tasks={
+"Pay a bill":{msgs:["I found an electricity bill of ₹1,240.","Your sample balance is ₹8,500."],ask:"Shall I pay ₹1,240?",done:"Done (simulated). New sample balance: ₹7,260.",
+steps:["Find the bill","Check the balance","Get your approval","Pay and confirm"],
+after(){$('bal').textContent=rupees(7260);$('extra').innerHTML='<span class="tag">Electricity bill paid</span>'}},
+"Review expenses":{msgs:["I collected this month’s sample spending.","I grouped it by category."],ask:"Shall I set a ₹3,000 food budget?",done:"Budget saved in this demo.",
+steps:["Collect spending","Group by category","Get your approval","Save the budget"],
+show:'<div class="spend"><div>Food<i style="width:100%"></i><em>₹3,400</em></div><div>Travel<i style="width:47%"></i><em>₹1,600</em></div><div>Shopping<i style="width:62%"></i><em>₹2,100</em></div></div>',
+after(){$('extra').insertAdjacentHTML('beforeend','<span class="tag">Food budget: ₹3,000</span>')}},
+"Block my card":{msgs:["I found your sample card.","I drafted a support request."],ask:"Shall I block the card and send it?",done:"Card blocked and request sent (simulated).",
+steps:["Find the card","Draft the request","Get your approval","Block and send"],
+show:'<span class="tag">Sample card: active</span>',
+after(){$('extra').innerHTML='<span class="tag">Sample card: blocked</span>'}}};
+let task,timers=[];
+function say(t,c){const d=document.createElement('div');d.className='msg '+(c||'');d.textContent=t;$('log').append(d);$('log').scrollTop=1e6}
+function mark(a){$$('#dsteps li').forEach((l,i)=>l.className=a[i]||'')}
+function steps(list){$('dsteps').innerHTML=list.map(s=>`<li><b>${s}</b></li>`).join('')}
+function reset(){timers.forEach(clearTimeout);$('act').hidden=true;$('bal').textContent=rupees(8500);$('extra').innerHTML='';$('log').innerHTML=''}
+function start(name,b){reset();task=tasks[name];$$('#goals .btn').forEach(x=>x.setAttribute('aria-pressed',x===b));
+say(name,'me');steps(task.steps);mark(['now']);
+timers=[setTimeout(()=>{say(task.msgs[0]);mark(['done','now'])},600),
+setTimeout(()=>{say(task.msgs[1]);if(task.show)$('extra').innerHTML=task.show;mark(['done','done','now'])},1400),
+setTimeout(()=>{say(task.ask,'ask');$('act').hidden=false;$('log').scrollTop=1e6},2200)]}
+for(const n in tasks){const b=document.createElement('button');b.className='btn';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>start(n,b);$('goals').append(b)}
+$$('.sticker').forEach(k=>k.onclick=()=>{location.hash='demo';const b=$$('#goals .btn').find(x=>x.textContent===k.dataset.task);start(k.dataset.task,b)});
+steps(tasks["Pay a bill"].steps);say('Hi! Pick a goal above and I’ll plan the steps.');
+$('yes').onclick=()=>{$('act').hidden=true;say('Approve','me');mark(['done','done','done','now']);const t=task;
+timers.push(setTimeout(()=>{mark(['done','done','done','done']);say(t.done);t.after()},700))};
+$('no').onclick=()=>{$('act').hidden=true;say('Decline','me');mark(['done','done','stop']);say('Okay. Nothing was changed.')};
+
+/* plan */
+const flow=[["You","You state a goal in everyday words, such as paying a bill."],["Chat screen","The screen collects the request and shows every reply and approval question."],["Agent plans","The language model reads the goal and breaks it into steps."],["Tools and APIs","The agent picks the tool each step needs and calls it."],["Finance services","Bill, expense and card services receive the request. Important actions need your approval first."],["Result check","The agent checks that each step worked before moving on."],["Reply","You get a clear answer on what was done and what was not."]];
+flow.forEach(([n],i)=>{const b=document.createElement('button');b.className='node';b.setAttribute('role','tab');b.innerHTML=`<b>${i+1}</b>${n}`;b.onclick=()=>pick(i);$('flow').append(b)});
+function pick(i){$$('.node').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('info').innerHTML=`<h3>${flow[i][0]}</h3><p>${flow[i][1]}</p>`}
+pick(0);
+route();heroRun();
 </script>
 </body>
 </html>
