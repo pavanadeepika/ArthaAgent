@@ -260,6 +260,19 @@ nav a:hover:not([aria-current]) span{max-width:0;margin:0}
 @keyframes rise{from{opacity:0;translate:0 24px}}
 @keyframes fill{from{transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){#splash,#splash *{animation:none!important;transition:none!important}}
+#splash{overscroll-behavior:contain;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+@media (max-width:600px),(max-height:700px){
+#splash .klm{gap:2svh}
+#splash .klm-seal{width:min(128px,18svh);height:min(128px,18svh)}
+#splash .klm-seal img{width:84%;height:86%}
+#splash .klm-name{font-size:clamp(1.25rem,6vw,1.8rem);margin-bottom:8px}
+#splash p{font-size:.88rem;margin-bottom:10px}
+#splash li{font-size:.76rem;padding:3px 10px}
+#splash figure{width:min(104px,15svh)}
+#splash figcaption{font-size:1.15rem}
+}
+@media (max-height:500px){#splash figure{display:none}}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
